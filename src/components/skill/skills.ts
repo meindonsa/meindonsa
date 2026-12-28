@@ -1,78 +1,47 @@
-import SkillItem from '@/components/skill/SkillItem.vue'
+export type Level = 'Expert' | 'Avancé' | 'Intermédiaire'
 
-export type Skill = {
+export interface SkillGroup {
   title: string
-  items: Array<SkillItem>
+  items: { name: string; level: Level }[]
 }
 
-export type SkillItem = {
-  name: string
-  level: string
-}
-
-export const data: Skill[] = [
+export const skillGroups: SkillGroup[] = [
   {
     title: 'Frontend',
     items: [
+      { name: 'Bootstrap', level: 'Expert' },
       { name: 'Angular', level: 'Avancé' },
       { name: 'Vue 3', level: 'Avancé' },
       { name: 'TypeScript', level: 'Avancé' },
       { name: 'Tailwind CSS', level: 'Intermédiaire' },
-      { name: 'Bootstrap', level: 'Expert' },
-      { name: 'Strapi', level: 'Intermédiaire' },
     ],
   },
   {
     title: 'Backend',
     items: [
-      { name: 'Spring Boot', level: 'Avancé' },
-      { name: 'Hono', level: 'Intermédiaire' },
       { name: 'REST API', level: 'Expert' },
+      { name: 'Spring Boot', level: 'Avancé' },
       { name: 'PostgreSQL / MySQL', level: 'Avancé' },
-    ],
-  },
-  {
-    title: 'Outils & DevOps',
-    items: [
-      { name: 'Git / GitHub / BitBucket', level: 'Avancé' },
-      { name: 'Docker', level: 'Intermédiaire' },
-      { name: 'Figma', level: 'Intermédiaire' },
-      { name: 'Jenkins', level: 'Intermédiaire' },
-    ],
-  },
-  {
-    title: 'Mobile & Autres',
-    items: [
-      { name: 'IONIC', level: 'Avancé' },
-      { name: 'Linux / Bash', level: 'Intermédiaire' },
-      { name: 'Electron JS', level: 'Intermédiaire' },
+      { name: 'Hono', level: 'Intermédiaire' },
       { name: 'Supabase', level: 'Intermédiaire' },
       { name: 'Strapi', level: 'Intermédiaire' },
     ],
   },
-]
-
-export const marItemsData = [
-  'Vue 3',
-  'Angular',
-  'TypeScript',
-  'Tailwind CSS',
-  'Bootstrap',
-  'Spring Boot',
-  'Hono',
-  'REST API',
-  'MySQL',
-  'Git',
-  'GitHub',
-  'BitBucket',
-  'Docker',
-  'Figma',
-  'Jenkins',
-  'Jira',
-  'Confluence',
-  'IONIC',
-  'Linux',
-  'Electron JS',
-  'Supabase',
-  'Strapi',
+  {
+    title: 'Mobile et bureau',
+    items: [
+      { name: 'IONIC', level: 'Avancé' },
+      { name: 'Electron JS', level: 'Intermédiaire' },
+    ],
+  },
+  {
+    title: 'Outils et DevOps',
+    items: [
+      { name: 'Git / GitHub / BitBucket', level: 'Avancé' },
+      { name: 'Docker', level: 'Intermédiaire' },
+      { name: 'Jenkins', level: 'Intermédiaire' },
+      { name: 'Figma', level: 'Intermédiaire' },
+      { name: 'Linux / Bash', level: 'Intermédiaire' },
+    ],
+  },
 ]

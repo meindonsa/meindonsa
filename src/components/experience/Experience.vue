@@ -1,105 +1,120 @@
 <script setup lang="ts">
-import { type Ref, ref } from 'vue'
-import { type Experience, experienceData } from '@/components/experience/ExperienceData.ts'
-import {
-  type Certification,
-  certificationData,
-} from '@/components/experience/CertificationData.ts'
+import { computed, ref } from 'vue'
+import { certificationData } from '@/components/experience/CertificationData.ts'
+import { experienceData } from '@/components/experience/ExperienceData.ts'
+import IdeWindow from '@/components/shared/IdeWindow.vue'
+import SectionHeading from '@/components/shared/SectionHeading.vue'
 
-const jobs: Ref<Experience[]> = ref(experienceData)
-const certifications: Ref<Certification[]> = ref(certificationData)
+interface Commit {
+  title: string
+  org: { name: string; url: string }
+  /** Libellé dans l'historique */
+  message: string
+  period: string
+  start: string
+  desc: string
+  tags: string[]
+  tag?: string
+  current?: boolean
+  verifyUrl?: string
+}
+
+// Les certifications d'abord, puis les postes, du plus récent au plus ancien.
+const commits: Commit[] = [
+  ...certificationData.map((c) => ({ ...c, org: c.issuer, message: c.title })),
+  ...experienceData.map((x) => ({
+    ...x,
+    title: x.role,
+    org: x.company,
+    message: `${x.role}, ${x.company.name}`,
+  })),
+]
+
+const selected = ref(commits.findIndex((c) => c.current))
+const detail = computed(() => commits[selected.value] ?? commits[0]!)
+const detailPeriod = computed(
+  () => detail.value.period.charAt(0).toLowerCase() + detail.value.period.slice(1),
+)
 </script>
 
 <template>
-  <section id="experience" class="py-28 bg-ink">
-    <div class="max-w-[1200px] mx-auto px-10">
-      <div class="mb-16">
-        <span class="font-mono text-[.65rem] tracking-[.2em] uppercase text-accent block mb-3">
-          02 — Parcours
-        </span>
-        <h2
-          class="font-serif font-bold text-ivory leading-[1.05] tracking-[-0.03em]"
-          style="font-size: clamp(2.2rem, 5vw, 3.8rem)"
-        >
-          Expérience <em class="text-accent">professionnelle</em>
-        </h2>
-      </div>
+  <section id="experience" class="py-[clamp(3.25rem,6.4vw,5.5rem)]">
+    <div class="container-page flex flex-col gap-8">
+      <SectionHeading title="Mon parcours">
+        5+ ans d'expérience et 15+ projets livrés, du plus récent au plus ancien.
+      </SectionHeading>
 
-      <div>
-        <div
-          v-for="xp in jobs"
-          :key="xp.role"
-          class="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-6 sm:gap-12 py-10 border-b border-rule first:border-t first:border-rule transition-colors duration-200 hover:bg-accent/[.02] reveal"
-        >
-          <!-- Period -->
-          <div class="font-mono text-[.72rem] tracking-widest text-muted pt-1 leading-relaxed">
-            {{ xp.period }}
-          </div>
-
-          <div>
-            <h3 class="font-serif text-2xl font-bold text-ivory mb-1">{{ xp.role }}</h3>
-            <div class="font-mono text-[.72rem] tracking-widest uppercase text-accent mb-4">
-              ·
-              <a :href="xp.company.url" :title="xp.company.name" target="_blank">
-                {{ xp.company.name }}
-              </a>
-            </div>
-            <p class="text-[.9rem] text-muted leading-[1.75] mb-5">{{ xp.desc }}</p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                v-for="t in xp.tags"
-                :key="t"
-                class="font-mono text-[.65rem] tracking-[.06em] border border-rule text-muted2 px-2.5 py-1 rounded-sm transition-all duration-200 hover:border-accent-line hover:text-accent"
+      <IdeWindow title="Git : mon parcours">
+        <div class="grid md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <ol class="py-1.5">
+            <li v-for="(c, i) in commits" :key="c.message">
+              <button
+                type="button"
+                :aria-pressed="i === selected"
+                :class="[
+                  'flex min-h-11 w-full items-center gap-3 px-3.5 text-left text-[15px] -outline-offset-2',
+                  i === selected ? 'bg-selected' : 'hover:bg-hover',
+                ]"
+                @click="selected = i"
               >
-                {{ t }}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Certifications -->
-      <div class="mt-24">
-        <span class="font-mono text-[.65rem] tracking-[.2em] uppercase text-accent block mb-8">
-          Certifications
-        </span>
-        <div>
-          <div
-            v-for="c in certifications"
-            :key="c.title"
-            class="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-6 sm:gap-12 py-10 border-b border-rule first:border-t first:border-rule transition-colors duration-200 hover:bg-accent/[.02] reveal"
-          >
-            <!-- Period -->
-            <div class="font-mono text-[.72rem] tracking-widest text-muted pt-1 leading-relaxed">
-              {{ c.period }}
-            </div>
-
-            <div>
-              <h3 class="font-serif text-2xl font-bold text-ivory mb-1">{{ c.title }}</h3>
-              <div class="font-mono text-[.72rem] tracking-widest uppercase text-accent mb-4">
-                ·
-                <a :href="c.issuer.url" :title="c.issuer.name" target="_blank" rel="noopener">
-                  {{ c.issuer.name }}
-                </a>
-                <template v-if="c.verifyUrl">
-                  ·
-                  <a :href="c.verifyUrl" target="_blank" rel="noopener">Vérifier le certificat</a>
-                </template>
-              </div>
-              <p class="text-[.9rem] text-muted leading-[1.75] mb-5">{{ c.desc }}</p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  v-for="t in c.tags"
-                  :key="t"
-                  class="font-mono text-[.65rem] tracking-[.06em] border border-rule text-muted2 px-2.5 py-1 rounded-sm transition-all duration-200 hover:border-accent-line hover:text-accent"
-                >
-                  {{ t }}
+                <span aria-hidden="true" class="relative w-6 shrink-0 self-stretch">
+                  <span
+                    :class="[
+                      'absolute left-[11px] w-0.5 bg-graph',
+                      i === 0 ? 'top-1/2' : 'top-0',
+                      i === commits.length - 1 ? 'bottom-1/2' : 'bottom-0',
+                    ]"
+                  ></span>
+                  <span
+                    class="absolute top-1/2 left-1.5 size-3 -translate-y-1/2 rounded-full bg-amber ring-1 ring-graph"
+                  ></span>
                 </span>
-              </div>
-            </div>
+                <span class="min-w-0 flex-1 py-1.5 leading-snug">{{ c.message }}</span>
+                <span
+                  v-if="c.tag"
+                  class="rounded bg-amber px-2 py-0.5 font-mono text-[13px] whitespace-nowrap text-slate"
+                  >{{ c.tag }}</span
+                >
+                <span
+                  v-if="c.current"
+                  class="rounded border border-ok px-2 font-mono text-[13px] whitespace-nowrap text-ok"
+                  >en poste</span
+                >
+                <span
+                  class="hidden w-[84px] shrink-0 text-right font-mono text-[13px] text-muted sm:block"
+                  >{{ c.start }}</span
+                >
+              </button>
+            </li>
+          </ol>
+
+          <div
+            aria-live="polite"
+            class="flex flex-col gap-2 border-line px-5 py-3.5 max-md:border-t md:min-h-[210px] md:border-l"
+          >
+            <h3 class="text-[17px] leading-snug font-bold text-strong">{{ detail.title }}</h3>
+            <p class="text-[15px]">
+              <a :href="detail.org.url" target="_blank" rel="noopener" class="link">{{
+                detail.org.name
+              }}</a
+              >, {{ detailPeriod }}
+            </p>
+            <p class="text-[15px] leading-[1.55]">{{ detail.desc }}</p>
+            <p class="font-mono text-[13px] leading-relaxed text-muted">
+              {{ detail.tags.join(', ') }}
+            </p>
+            <a
+              v-if="detail.verifyUrl"
+              :href="detail.verifyUrl"
+              target="_blank"
+              rel="noopener"
+              class="link self-start py-1 text-[15px]"
+            >
+              Vérifier le certificat
+            </a>
           </div>
         </div>
-      </div>
+      </IdeWindow>
     </div>
   </section>
 </template>
