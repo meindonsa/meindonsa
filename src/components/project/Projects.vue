@@ -23,13 +23,13 @@ const projects = [
   },
   {
     featured: true,
-    emoji: '🌐',
-    title: 'Portfolio CMS Headless',
-    tags: ['Nuxt 3', 'Prisma', 'PostgreSQL'],
-    desc: 'Ce portfolio — SSR, Lighthouse 98+, SEO optimisé, administration via CMS headless maison.',
+    emoji: '✅',
+    title: 'Tsili',
+    tags: ['Kotlin', 'Gradle', 'IntelliJ Platform'],
+    desc: 'Plugin de gestion de tâches pour les IDE JetBrains. Les tâches se partagent entre toutes vos IDE et se relient à une ligne de code, en stockage local, sans compte ni serveur.',
     links: [
-      { label: '↗ Live', href: 'https://meindonsa.vercel.app' },
-      { label: '⌥ GitHub', href: 'https://github.com/Meindonsa/meindonsa' },
+      { label: '↓ Télécharger', href: 'https://github.com/meindonsa/tsili/releases/latest' },
+      { label: '⌥ GitHub', href: 'https://github.com/meindonsa/tsili' },
     ],
   },
   {
