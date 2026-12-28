@@ -1,247 +1,136 @@
 @import 'tailwindcss';
-@import 'boxicons';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 
-@font-face {
-  font-family: 'JetBrainsMono Nerd Font';
-  src: url('/fonts/JetBrainsMono/JetBrainsMonoNerdFont-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrainsMono Nerd Font';
-  src: url('/fonts/JetBrainsMono/JetBrainsMonoNerdFont-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrainsMono Nerd Font';
-  src: url('/fonts/JetBrainsMono/JetBrainsMonoNerdFont-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrainsMono Nerd Font';
-  src: url('/fonts/JetBrainsMono/JetBrainsMonoNerdFont-Italic.ttf') format('truetype');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* Thème par défaut : CLAIR « papier » (sections de contenu).
-   Les zones sombres (navbar, héros, contact, pied de page) ajoutent la classe .zone-dark
+/* Thème par défaut : CLAIR. Les zones sombres ajoutent la classe .zone-dark,
    qui redéfinit les mêmes variables : les composants gardent les mêmes classes. */
 @theme {
-  --color-ink: #f7f5f0; /* fond principal */
-  --color-ink2: #ffffff; /* fond alterné */
-  --color-ink3: #ebe7dd; /* surface cards */
-  --color-paper: #1f2a33; /* texte principal */
-  --color-paper2: #3a4955; /* texte secondaire */
-  --color-ivory: #0b1620; /* texte fort / titres */
-  --color-accent: #9a5700; /* ambre foncé (5,2:1 sur fond clair) */
-  --color-accent-dim: rgba(154, 87, 0, 0.1);
-  --color-accent-line: rgba(154, 87, 0, 0.3);
-  --color-muted: #52616d; /* texte atténué */
-  --color-muted2: #5d6c78; /* texte très atténué */
-  --color-rule: #ddd8cb; /* bordures subtiles */
-  --color-ok: #0f7a4d; /* vert disponibilité */
-  --font-sans: 'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Cascadia Code', monospace;
-  --font-mono: 'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Cascadia Code', monospace;
+  --color-editor: #ffffff; /* fond des fenêtres */
+  --color-panel: #eef1f5; /* barres de titre, sections alternées */
+  --color-line: #ccd4dd; /* bordures */
+  --color-body: #24323f; /* texte principal */
+  --color-muted: #52616d; /* texte secondaire */
+  --color-strong: #0b1620; /* titres */
+  --color-accent: #8a4e00; /* liens */
+  --color-selected: #d3e0ee; /* ligne sélectionnée */
+  --color-hover: #e0e6ed; /* ligne survolée */
+  --color-gutter: #667684; /* contours de champs et boutons */
+  --color-ok: #0f6b43; /* disponibilité */
 
-  --text-hero: clamp(4rem, 10vw, 9.5rem);
-  --text-sec: clamp(2.2rem, 5vw, 3.8rem);
+  /* Couleurs fixes, identiques en clair et en sombre */
+  --color-slate: #16222f;
+  --color-slate-2: #1d2d3e;
+  --color-amber: #ffb84d;
+  --color-amber-soft: #ffd08a;
+  --color-graph: #e0901a;
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
 }
 
-/* Zone sombre : ardoise + ambre vif (9,4:1 sur le fond) */
 .zone-dark {
-  --color-ink: #16222f;
-  --color-ink2: #1d2d3e;
-  --color-ink3: #25394e;
-  --color-paper: #dbe6ee;
-  --color-paper2: #b6c7d4;
-  --color-ivory: #f4f9fc;
+  --color-editor: #16222f;
+  --color-panel: #1d2d3e;
+  --color-line: #30455a;
+  --color-body: #dbe6ee;
+  --color-muted: #a3b8c8;
+  --color-strong: #ffffff;
   --color-accent: #ffb84d;
-  --color-accent-dim: rgba(255, 184, 77, 0.12);
-  --color-accent-line: rgba(255, 184, 77, 0.3);
-  --color-muted: #93abbd;
-  --color-muted2: #7f98ab;
-  --color-rule: #2b3d50;
-  --color-ok: #4ade80;
+  --color-selected: #34506b;
+  --color-hover: #2a3f55;
+  --color-gutter: #8199ad;
+  --color-ok: #6ee7a0;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  body {
+    -webkit-font-smoothing: antialiased;
+  }
 
-body {
-  -webkit-font-smoothing: antialiased;
-}
+  button,
+  label:has(input),
+  a {
+    cursor: pointer;
+  }
 
-::selection {
-  background: var(--color-accent);
-  color: var(--color-ink);
-}
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 
-/* ── Scrollbar ──────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 3px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-ink);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-}
-
-/* ── Cursor ─────────────────────────────────────────────────── */
-* {
-  cursor: none !important;
-}
-
-#c-dot {
-  position: fixed;
-  width: 8px;
-  height: 8px;
-  background: #e0901a; /* ambre moyen : visible sur zones claires et sombres */
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition:
-    width 0.2s,
-    height 0.2s;
-}
-
-#c-ring {
-  position: fixed;
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(224, 144, 26, 0.55);
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition:
-    width 0.3s,
-    height 0.3s,
-    border-color 0.3s;
-}
-
-.cursor-expand #c-ring {
-  width: 54px;
-  height: 54px;
-  border-color: #e0901a;
-}
-
-.cursor-expand #c-dot {
-  width: 4px;
-  height: 4px;
-}
-
-/* ── Grain overlay ──────────────────────────────────────────── */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 180px;
-}
-
-/* ── Reveal animations ──────────────────────────────────────── */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-l {
-  opacity: 0;
-  transform: translateX(-22px);
-  transition:
-    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.reveal-l.in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* ── Marquee ────────────────────────────────────────────────── */
-@keyframes mar {
-  to {
-    transform: translateX(-50%);
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-slate);
   }
 }
 
-.marquee-track {
-  animation: mar 26s linear infinite;
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  border-radius: 6px;
+  white-space: nowrap;
 }
 
-/* ── Blink ──────────────────────────────────────────────────── */
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
+@utility btn-primary {
+  background: var(--color-amber);
+  color: var(--color-slate);
+  font-weight: 700;
+
+  &:hover {
+    background: var(--color-amber-soft);
   }
+}
+
+@utility btn-outline {
+  border: 1px solid var(--color-gutter);
+  color: var(--color-strong);
+  font-weight: 600;
+
+  &:hover {
+    background: var(--color-hover);
+  }
+}
+
+@utility link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--color-strong);
+  }
+}
+
+@keyframes caret {
   50% {
-    opacity: 0.25;
+    opacity: 0;
   }
 }
 
-.blink {
-  animation: blink 2s ease infinite;
+.caret {
+  animation: caret 1.1s steps(1) infinite;
 }
 
-/* ── Bob (scroll arrow) ─────────────────────────────────────── */
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(5px);
-  }
-}
 
-.bob {
-  animation: bob 2s ease infinite;
-}
-
-/* ── Float (hero chips) ─────────────────────────────────────── */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
+  .caret {
+    animation: none;
   }
 }

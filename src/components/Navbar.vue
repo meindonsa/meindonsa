@@ -1,97 +1,73 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-const stuck = ref(false)
-const mob = ref(false)
+import { ref } from 'vue'
+
+const open = ref(false)
 const links = [
-  { href: '#about', label: 'À propos' },
+  { href: '#projects', label: 'Projets' },
   { href: '#experience', label: 'Parcours' },
   { href: '#skills', label: 'Stack' },
-  { href: '#services', label: 'Services' },
-  { href: '#projects', label: 'Projets' },
 ]
-function onScroll() {
-  stuck.value = window.scrollY > 50
-}
-onMounted(() => window.addEventListener('scroll', onScroll))
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
+
 <template>
-  <header
-    :class="[
-      'zone-dark fixed top-0 left-0 right-0 z-50 transition-all duration-400',
-      stuck ? 'bg-ink/90 backdrop-blur-xl border-b border-rule' : 'border-b border-transparent',
-    ]"
-    style="padding: 1.5rem 0"
-  >
-    <div class="max-w-[1200px] mx-auto px-10 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" class="font-serif text-xl font-bold text-ivory tracking-tight no-underline">
+  <header class="zone-dark sticky top-0 z-50 bg-editor text-body" @keydown.esc="open = false">
+    <div class="container-page flex items-center justify-between gap-4 py-3">
+      <a href="#hero" class="flex items-center gap-2.5 text-[17px] font-semibold text-strong">
+        <span
+          aria-hidden="true"
+          class="flex size-8 items-center justify-center rounded-lg bg-[#8a4e00] font-mono text-xs font-bold text-white"
+          >BA</span
+        >
         Boris Axel
-        <sup class="font-mono text-[.58rem] text-accent tracking-widest font-normal align-super ml-1">
-          Fullstack
-        </sup>
       </a>
 
-      <!-- Links desktop -->
-      <ul class="hidden md:flex gap-10 list-none">
-        <li v-for="l in links" :key="l.href">
-          <a
-            :href="l.href"
-            class="font-mono text-[.7rem] tracking-widest uppercase text-muted no-underline transition-colors duration-200 hover:text-paper"
-          >
-            {{ l.label }}
-          </a>
-        </li>
-      </ul>
-
-      <!-- Right -->
-      <div class="hidden md:flex items-center gap-4">
-        <div class="flex items-center gap-2 font-mono text-[.68rem] tracking-widest text-ok">
-          <span class="w-1.5 h-1.5 rounded-full bg-ok blink"></span>
-          Disponible
-        </div>
-        <a
-          href="#contact"
-          class="font-mono text-[.68rem] tracking-widest uppercase bg-accent text-ink px-5 py-2 rounded-sm no-underline transition-all duration-200 hover:bg-ivory hover:-translate-y-px"
-        >
-          Me contacter
+      <nav class="hidden gap-7 md:flex" aria-label="Navigation principale">
+        <a v-for="l in links" :key="l.href" :href="l.href" class="py-3 hover:text-accent">
+          {{ l.label }}
         </a>
-      </div>
+      </nav>
 
-      <!-- Hamburger -->
-      <button class="md:hidden flex flex-col gap-1.5" @click="mob = !mob" aria-label="Menu">
-        <span
-          :class="[
-            'block w-6 h-px bg-paper transition-all duration-300',
-            mob ? 'rotate-45 translate-y-[7px]' : '',
-          ]"
-        ></span>
-        <span
-          :class="['block w-6 h-px bg-paper transition-all duration-300', mob ? 'opacity-0' : '']"
-        ></span>
-        <span
-          :class="[
-            'block w-6 h-px bg-paper transition-all duration-300',
-            mob ? '-rotate-45 -translate-y-[7px]' : '',
-          ]"
-        ></span>
-      </button>
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+        <button
+          type="button"
+          class="flex size-11 items-center justify-center rounded-md hover:bg-hover md:hidden"
+          :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'"
+          :aria-expanded="open"
+          aria-controls="mobile-menu"
+          @click="open = !open"
+        >
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path :d="open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div
-      v-if="mob"
-      class="md:hidden fixed inset-0 bg-ink z-40 flex flex-col items-center justify-center gap-10"
+    <nav
+      v-if="open"
+      id="mobile-menu"
+      class="absolute inset-x-0 top-full flex flex-col border-y border-line bg-panel py-2 md:hidden"
+      aria-label="Navigation mobile"
     >
       <a
         v-for="l in links"
         :key="l.href"
         :href="l.href"
-        @click="mob = false"
-        class="font-serif text-4xl italic text-paper no-underline hover:text-accent transition-colors"
+        class="container-page py-3 text-lg hover:bg-hover"
+        @click="open = false"
       >
         {{ l.label }}
       </a>
-    </div>
+    </nav>
   </header>
 </template>
